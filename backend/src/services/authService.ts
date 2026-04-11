@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import * as userRepository from '../repositories/userRepository';
-import { ConflictError, UnauthorizedError } from '../types/errors';
+import { ValidationError, UnauthorizedError } from '../types/errors';
 
 const BCRYPT_ROUNDS = 12;
 
@@ -17,7 +17,7 @@ export const register = async (
 ): Promise<AuthResponse> => {
   const existing = await userRepository.findByEmail(email);
   if (existing) {
-    throw new ConflictError({ email: 'already in use' });
+    throw new ValidationError({ email: 'already in use' });
   }
 
   const hashed = await bcrypt.hash(password, BCRYPT_ROUNDS);
